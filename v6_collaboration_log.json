@@ -1,0 +1,93 @@
+{
+  "decisions": [
+    {
+      "agent": "product_manager",
+      "decision": "product_spec_created",
+      "rationale": "A simple web app to admit patients, allocate beds, and track occupancy.",
+      "data": {
+        "features": 5,
+        "user_stories": 6,
+        "must_have": [
+          "Patient Management",
+          "Admission Management"
+        ]
+      }
+    },
+    {
+      "agent": "architect",
+      "decision": "architecture_created",
+      "rationale": "21 endpoints across 6 files",
+      "data": {
+        "endpoints": 21
+      }
+    },
+    {
+      "agent": "tech_lead",
+      "decision": "constraints_set",
+      "rationale": "The proposed architecture covers the core domain entities and most required endpoints, but it misses several mandatory contract details (e.g., exact r",
+      "data": {
+        "critical_issues": 3,
+        "auth_endpoints": 18,
+        "pagination_required": 3
+      }
+    },
+    {
+      "agent": "qa",
+      "decision": "qa_review_complete",
+      "rationale": "QA score: 85/100",
+      "data": {
+        "score": 85,
+        "blockers": [
+          "Missing pagination with page/size parameters on GET /admissions",
+          "Admission creation does not set bed.is_occupied to true",
+          "Discharge does not free the bed",
+          "Doctor endpoint lacks required role\u2011based access control",
+          "Patient search does not support case\u2011insensitive partial matching"
+        ]
+      }
+    },
+    {
+      "agent": "security",
+      "decision": "security_review_complete",
+      "rationale": "Security score: 70/100",
+      "data": {
+        "score": 70
+      }
+    },
+    {
+      "agent": "code_review",
+      "decision": "code_review_complete",
+      "rationale": "Maintainability: 70/100",
+      "data": {
+        "maintainability_score": 70
+      }
+    },
+    {
+      "agent": "performance",
+      "decision": "performance_review_complete",
+      "rationale": "Performance score: 85/100",
+      "data": {
+        "score": 85
+      }
+    },
+    {
+      "agent": "frontend_critic",
+      "decision": "frontend_critic_complete",
+      "rationale": "Design score: 48/100",
+      "data": {
+        "score": 48
+      }
+    },
+    {
+      "agent": "orchestrator",
+      "decision": "pipeline_complete",
+      "rationale": "V6 score: 77/100",
+      "data": {
+        "total_time": 90.27,
+        "can_export": true
+      }
+    }
+  ],
+  "conflicts": [],
+  "shared_context_keys": []
+}
